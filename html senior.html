@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack Pro - Your Personal Health Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthTrack Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#bmi" class="nav-link">BMI Calculator</a></li>
+                <li><a href="#calories" class="nav-link">Calories</a></li>
+                <li><a href="#water" class="nav-link">Water Tracker</a></li>
+                <li><a href="#exercise" class="nav-link">Exercise Log</a></li>
+                <li><a href="#tips" class="nav-link">Health Tips</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to HealthTrack Pro</h1>
+            <p>Your all-in-one solution for tracking and managing your health journey</p>
+            <button class="cta-button" onclick="scrollToSection('bmi')">Get Started</button>
+        </div>
+    </section>
+
+    <!-- BMI Calculator Section -->
+    <section id="bmi" class="section">
+        <div class="container">
+            <h2 class="section-title">BMI Calculator</h2>
+            <div class="card">
+                <div class="bmi-calculator">
+                    <div class="input-group">
+                        <label for="height">Height (inches)</label>
+                        <input type="number" id="height" placeholder="67" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="weight">Weight (lbs)</label>
+                        <input type="number" id="weight" placeholder="155" min="0">
+                    </div>
+                    <button class="calculate-btn" onclick="calculateBMI()">Calculate BMI</button>
+                    <div id="bmiResult" class="result-box"></div>
+                </div>
+                <div class="bmi-chart">
+                    <h3>BMI Categories</h3>
+                    <div class="category underweight">
+                        <span>Underweight</span>
+                        <span>&lt; 18.5</span>
+                    </div>
+                    <div class="category normal">
+                        <span>Normal Weight</span>
+                        <span>18.5 - 24.9</span>
+                    </div>
+                    <div class="category overweight">
+                        <span>Overweight</span>
+                        <span>25 - 29.9</span>
+                    </div>
+                    <div class="category obese">
+                        <span>Obese</span>
+                        <span>≥ 30</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BMI History -->
+            <div class="history-section">
+                <h3>Your BMI History</h3>
+                <canvas id="bmiChart"></canvas>
+                <div id="bmiHistory" class="history-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calorie Calculator Section -->
+    <section id="calories" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Daily Calorie Calculator</h2>
+            <div class="card">
+                <div class="calorie-calculator">
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="25" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="calHeight">Height (inches)</label>
+                        <input type="number" id="calHeight" placeholder="67" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="calWeight">Weight (lbs)</label>
+                        <input type="number" id="calWeight" placeholder="155" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="activityLevel">Activity Level</label>
+                        <select id="activityLevel">
+                            <option value="1.2">Sedentary (little or no exercise)</option>
+                            <option value="1.375">Light (exercise 1-3 days/week)</option>
+                            <option value="1.55">Moderate (exercise 3-5 days/week)</option>
+                            <option value="1.725">Active (exercise 6-7 days/week)</option>
+                            <option value="1.9">Very Active (hard exercise & physical job)</option>
+                        </select>
+                    </div>
+                    <button class="calculate-btn" onclick="calculateCalories()">Calculate Daily Needs</button>
+                    <div id="calorieResult" class="result-box"></div>
+                </div>
+                
+                <!-- Daily Calorie Tracker -->
+                <div class="calorie-tracker">
+                    <h3>Today's Calorie Tracking</h3>
+                    <div class="input-group">
+                        <label for="caloriesConsumed">Calories Consumed</label>
+                        <input type="number" id="caloriesConsumed" placeholder="0" min="0">
+                    </div>
+                    <button class="btn-primary" onclick="logCalories()">Log Calories</button>
+                    <div id="calorieProgress" class="progress-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Water Intake Tracker Section -->
+    <section id="water" class="section">
+        <div class="container">
+            <h2 class="section-title">Water Intake Tracker</h2>
+            <div class="card">
+                <div class="water-tracker">
+                    <div class="water-goal">
+                        <h3>Daily Goal: 8 Glasses</h3>
+                        <p id="waterCount">0 / 8 glasses</p>
+                    </div>
+                    <div class="water-visual">
+                        <div class="water-bottle">
+                            <div id="waterLevel" class="water-fill"></div>
+                        </div>
+                    </div>
+                    <div class="glass-buttons">
+                        <button class="glass-btn" onclick="addWater()">
+                            <i class="fas fa-plus"></i> Add Glass
+                        </button>
+                        <button class="glass-btn reset" onclick="resetWater()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercise Log Section -->
+    <section id="exercise" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Exercise Log</h2>
+            <div class="card">
+                <div class="exercise-form">
+                    <div class="input-group">
+                        <label for="exerciseType">Exercise Type</label>
+                        <select id="exerciseType">
+                            <option value="Running">Running</option>
+                            <option value="Walking">Walking</option>
+                            <option value="Cycling">Cycling</option>
+                            <option value="Swimming">Swimming</option>
+                            <option value="Weight Training">Weight Training</option>
+                            <option value="Yoga">Yoga</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="duration">Duration (minutes)</label>
+                        <input type="number" id="duration" placeholder="30" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="caloriesBurned">Calories Burned</label>
+                        <input type="number" id="caloriesBurned" placeholder="200" min="0">
+                    </div>
+                    <button class="calculate-btn" onclick="logExercise()">Log Exercise</button>
+                </div>
+                
+                <div class="exercise-history">
+                    <h3>This Week's Activity</h3>
+                    <div id="weeklyStats" class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-running"></i>
+                            <h4 id="totalWorkouts">0</h4>
+                            <p>Workouts</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h4 id="totalMinutes">0</h4>
+                            <p>Minutes</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-fire"></i>
+                            <h4 id="totalCaloriesBurned">0</h4>
+                            <p>Calories Burned</p>
+                        </div>
+                    </div>
+                    <div id="exerciseList" class="exercise-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Tips Section -->
+    <section id="tips" class="section">
+        <div class="container">
+            <h2 class="section-title">Daily Health Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card nutrition">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Nutrition</h3>
+                    <p id="nutritionTip">Loading...</p>
+                </div>
+                <div class="tip-card exercise">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Exercise</h3>
+                    <p id="exerciseTip">Loading...</p>
+                </div>
+                <div class="tip-card mental">
+                    <i class="fas fa-brain"></i>
+                    <h3>Mental Health</h3>
+                    <p id="mentalTip">Loading...</p>
+                </div>
+                <div class="tip-card sleep">
+                    <i class="fas fa-bed"></i>
+                    <h3>Sleep</h3>
+                    <p id="sleepTip">Loading...</p>
+                </div>
+            </div>
+            <button class="refresh-btn" onclick="loadHealthTips()">
+                <i class="fas fa-sync-alt"></i> Refresh Tips
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HealthTrack Pro - Database Application Development & Programming</p>
+            <p>Class of 2026 Senior Exhibition</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
